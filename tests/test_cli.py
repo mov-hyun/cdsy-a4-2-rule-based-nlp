@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class CommandLineTests(unittest.TestCase):
     def run_cli(self, *args, stdin=None):
+        # 프로젝트 바깥에서 프로그램을 실제로 실행해도 감성 사전을 찾고 결과를 출력하는지 확인한다.
         return subprocess.run(
             [sys.executable, str(ROOT / "main.py"), *args],
             input=stdin, capture_output=True, text=True, cwd=ROOT.parent,

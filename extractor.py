@@ -74,9 +74,12 @@ _LARGE_UNITS = {"만": 10_000, "억": 100_000_000, "조": 1_000_000_000_000}
 
 
 def _parse_won(expression):
+    # '2만 3천 5원'에서 total은 '2만'을 환산한 20000, group은 '3천'을 환산한 3000,
+    # number는 아직 단위를 만나지 않은 5다. 마지막에 셋을 더해 23005를 얻는다.
     total = Decimal(0)
     group = Decimal(0)
     number = None
+    # 십·백·천, 만·억·조는 각각 큰 단위부터 읽는다. '만' 뒤에는 작은 단위를 다시 쓸 수 있다.
     last_small = 10_000
     last_large = float("inf")
     for token in _AMOUNT_TOKEN.findall(expression):
@@ -170,6 +173,8 @@ def _url_parts(match):
 def extract(text: str) -> list[dict]:
     """찾은 항목을 원문 순서로 반환한다. start는 포함, end는 제외하는 문자 인덱스다."""
     items = []
+    # 각 유형의 정규식이 원문에서 후보를 찾으면, 짝지은 함수가 값을 검증하고 표기를 통일한다.
+    # normalize가 None을 돌려준 후보는 빠진다. 통과한 후보는 원래 표기(raw)와 정규화한 값(value)을 함께 보관한다.
     for kind, pattern, normalize in (
         ("email", _EMAIL, _email_value), ("phone", _PHONE, _phone_value),
         ("date", _DATE, _date_value), ("money", _MONEY, _money_value),
@@ -180,6 +185,7 @@ def extract(text: str) -> list[dict]:
                 items.append(dict(
                     kind=kind, raw=match.group(), start=match.start(), end=match.end(), value=value
                 ))
+    # URL은 문장 끝의 마침표 등을 떼면 원문 범위도 달라진다. 남은 raw의 길이로 끝 위치를 계산한다.
     for match in _URL.finditer(text):
         raw, value = _url_parts(match)
         if value is not None:
@@ -187,6 +193,7 @@ def extract(text: str) -> list[dict]:
                 kind="url", raw=raw, start=match.start(), end=match.start() + len(raw), value=value
             ))
     # URL 경로에 들어간 날짜·이메일 등 중첩 후보는 바깥쪽 항목 하나로 나타낸다.
+    # 시작 위치가 같으면 가장 긴 후보를 먼저 선택하고, 이미 선택한 범위와 겹치는 후보는 건너뛴다.
     result = []
     for item in sorted(items, key=lambda item: (item["start"], -item["end"])):
         if not result or item["start"] >= result[-1]["end"]:
@@ -215,6 +222,7 @@ _ADDRESS = re.compile(
 
 def mask_personal_info(text: str) -> str:
     """이메일·전화·주민등록번호·16자리 카드번호·도로명주소에 마스킹을 적용한다."""
+    # sub는 원문에서 일치한 부분을 가린 새 문자열을 만든다. 그 문자열에 다음 규칙을 이어서 적용한다.
     text = _CARD.sub(r"\1\2****\3****\4\5", text)
     text = _RESIDENT.sub(r"\1-*******", text)
     text = _EMAIL.sub(lambda m: f"{m['local'][0]}***@{m['domain']}", text)

@@ -35,6 +35,7 @@ def ratio(num, den):
 def classification_metrics(gold, predicted):
     if len(gold) != len(predicted) or not gold:
         raise ValueError("동일한 길이의 비어 있지 않은 정답과 예측이 필요합니다.")
+    # 행은 실제 별점 레이블, 열은 예측이다. 유보도 실제 레이블의 행에 남아 오답으로 집계된다.
     matrix = {label: dict.fromkeys((*LABELS, "neutral"), 0) for label in LABELS}
     for expected, actual in zip(gold, predicted):
         matrix[expected][actual] += 1
@@ -43,6 +44,8 @@ def classification_metrics(gold, predicted):
         tp = matrix[label][label]
         support = sum(matrix[label].values())
         predicted_count = sum(row[label] for row in matrix.values())
+        # 한 클래스의 F1은 2 × 정답 수 / (그 클래스로 예측한 수 + 그 클래스의 실제 수)이다.
+        # 긍정과 부정의 F1을 같은 비중으로 평균하면 아래 macro_f1이 된다.
         classes[label] = {
             "precision": ratio(tp, predicted_count), "recall": ratio(tp, support),
             "f1": ratio(2 * tp, predicted_count + support), "support": support,
@@ -98,6 +101,7 @@ def sentiment_evaluation(rows):
     outputs = {}
     metrics = {}
     binary = {}
+    # 동일한 리뷰에 부정·강조 규칙만 바꿔 적용한다. 각 설정에서 유보와 이진 판정을 따로 채점한다.
     for name, (negation, intensity) in SETTINGS.items():
         outputs[name] = [analyze(row["text"], use_negation=negation, use_intensity=intensity)
                          for row in rows]
@@ -124,6 +128,7 @@ def sentiment_evaluation(rows):
                 changes["worsened"] += 1
             else:
                 changes["changed_between_errors"] += 1
+        # 유보된 리뷰도 남겨야 감성어 미검출과 점수 상쇄를 나중에 원문과 대조할 수 있다.
         if full["label"] != expected:
             errors.append({**row, "predicted": full["label"], "score": full["score"],
                            "binary_label": full["binary_label"], "baseline": base["label"],
@@ -137,6 +142,7 @@ def compare_training_sizes(training, test):
         raise ValueError("학습/평가 ID 또는 문장이 겹칩니다.")
     gold = [row["label"] for row in test]
     results = {}
+    # 앞 10건은 100건에도 포함된다. 학습 자료를 늘리는 동안 채점에 쓰는 리뷰는 고정한다.
     for size in (10, 100, 1000):
         subset = training[:size]
         if len(subset) != size or Counter(r["label"] for r in subset) != dict.fromkeys(LABELS, size // 2):
@@ -151,6 +157,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
     out = parser.parse_args().output_dir
     data = ROOT / "data"
+    # 추출은 직접 표시한 정답과 대조한다. 두 감성 방식은 같은 영화평의 별점 레이블로 비교한다.
     extraction, extraction_errors = extraction_evaluation(read_jsonl(data / "extraction_gold.jsonl"))
     test = read_jsonl(data / "nsmc_test.jsonl")
     sentiment, sentiment_errors = sentiment_evaluation(test)

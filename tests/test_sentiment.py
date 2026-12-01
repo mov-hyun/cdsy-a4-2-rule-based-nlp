@@ -25,6 +25,7 @@ class SentimentTests(unittest.TestCase):
 
     def test_independent_ablation(self):
         sentence = "정말 맛있지 않았어요"
+        # 같은 문장에서 두 규칙을 따로 켜 봐야 부호가 바뀐 이유와 감정이 강해진 이유를 구별할 수 있다.
         modes = [(False, False, 2), (False, True, 3), (True, False, -2), (True, True, -3)]
         for negation, intensity, expected in modes:
             with self.subTest(negation=negation, intensity=intensity):

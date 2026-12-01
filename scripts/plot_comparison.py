@@ -10,10 +10,12 @@ from matplotlib.ticker import PercentFormatter
 def main():
     results = Path(__file__).resolve().parents[1] / "results"
     metrics = json.loads((results / "metrics.json").read_text(encoding="utf-8"))
+    # 두 방식 모두 같은 시험 리뷰에서 얻은 이진 정확도를 꺼낸다. 사전 방식은 학습량에 따라 변하지 않아 수평선이 된다.
     sizes = sorted(map(int, metrics["tfidf"]))
     scores = [metrics["tfidf"][str(n)]["accuracy"] for n in sizes]
     rule = metrics["sentiment"]["binary_settings"]["full"]["accuracy"]
     fig, ax = plt.subplots(figsize=(7.4, 3.8), layout="constrained")
+    # 가로축 한 칸이 학습량 10배에 해당하므로 10·100·1,000건을 같은 간격으로 비교할 수 있다.
     ax.set_xscale("log")
     ax.set_xticks(sizes, [str(n) for n in sizes])
     ax.minorticks_off()

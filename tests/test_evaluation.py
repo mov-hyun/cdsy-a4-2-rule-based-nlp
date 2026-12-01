@@ -10,6 +10,7 @@ class EvaluationTests(unittest.TestCase):
             ["positive", "positive", "negative", "negative"],
             ["positive", "neutral", "positive", "negative"],
         )
+        # 네 문장 중 정답은 둘이다. 긍정 F1은 1/2, 부정 F1은 2/3이므로 두 값을 같은 비중으로 평균낸다.
         self.assertEqual(result["accuracy"], 0.5)
         self.assertAlmostEqual(result["macro_f1"], (0.5 + 2 / 3) / 2)
         self.assertEqual(result["confusion"]["positive"]["neutral"], 1)

@@ -9,6 +9,7 @@ class ExtractionTests(unittest.TestCase):
     def assert_extracted(self, text, expected):
         rows = extract(text)
         self.assertEqual([(r["kind"], r["raw"], r["value"]) for r in rows], expected)
+        # 저장한 시작·끝 위치로 원문을 잘라서 실제로 추출한 문자열과 같은지 확인한다.
         previous_end = 0
         for row in rows:
             self.assertGreaterEqual(row["start"], previous_end)

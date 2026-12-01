@@ -36,6 +36,7 @@ ENDINGS = set(
     "니다 니다만 니까요 니까 봐 드라 드라고요 잖아 잖아요 냐 냐고".split()
 )
 PREFINALS = ("았", "었", "였", "겠", "셨", "았었", "었었", "았겠", "었겠")
+# '좋았어요'의 '았어요'처럼 시제·높임 표현과 끝 어미가 붙는 조합도 만들어 둔다.
 PREDICATE_SUFFIXES = ENDINGS | {
     prefix + ending for prefix in PREFINALS for ending in ENDINGS | {""}
 }
@@ -84,6 +85,7 @@ def _forms(term: str, aliases: str):
     for alias in filter(None, aliases.split("|")):
         yield alias, suffixes
     if term.endswith("하다"):
+        # '만족하다' 한 행으로 명사 '만족이'와 활용형 '만족했어요'를 모두 찾게 한다.
         noun = term[:-2]
         if noun in NOMINAL_HADA:
             yield noun, PARTICLES
@@ -93,6 +95,7 @@ def _forms(term: str, aliases: str):
 
 @lru_cache(maxsize=1)
 def _lexicon():
+    # 처음 읽을 때 '나빴' 같은 활용형을 표제어·점수에 연결해 두고 다음 문장에서도 재사용한다.
     words = {}
     with LEXICON_PATH.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
@@ -104,6 +107,7 @@ def _lexicon():
 
 def _lookup(word: str):
     words, max_length = _lexicon()
+    # 긴 후보부터 찾는다. '나빴어요'는 '나빴'을 찾고 남은 '어요'가 허용된 어미인지 확인한다.
     for stop in range(min(len(word), max_length), 0, -1):
         suffix = word[stop:]
         for entry, endings in words.get(word[:stop], ()):
@@ -152,11 +156,13 @@ def _begins_with_form(word: str, forms: tuple[str, ...]) -> bool:
 
 def _ends_in_rieul(word: str) -> bool:
     """'-을 수 없다', '추천할 수 없다'에 쓰인 종성 ㄹ을 확인한다."""
+    # 한글 음절 코드에서 받침은 28가지 순서로 반복되며, 첫 음절 '가'를 기준으로 ㄹ은 8번이다.
     return "가" <= word[-1] <= "힣" and (ord(word[-1]) - ord("가")) % 28 == 8
 
 
 def _next_negations(tokens: list[str], last: int) -> list[str]:
     negations = []
+    # '감탄하지 않을 수 없다'에서는 '않을'을 찾은 자리에서 다시 오른쪽을 살펴 '수 없다'까지 센다.
     while last + 1 < len(tokens):
         next_word = tokens[last + 1]
         if _ends_in_rieul(tokens[last]) and next_word == "수" and last + 2 < len(tokens):
@@ -193,6 +199,7 @@ def analyze(text: str, *, use_negation=True, use_intensity=True) -> dict:
     tokens = _tokens(text)
     contributions = []
     i = 0
+    # 문장을 왼쪽부터 읽는다. 감성 표현을 찾으면 i는 그 첫 토큰, last는 끝 토큰을 가리킨다.
     while i < len(tokens):
         entry, last = _entry_at(tokens, i)
         if entry is None:
@@ -216,7 +223,9 @@ def analyze(text: str, *, use_negation=True, use_intensity=True) -> dict:
             left -= 1
         if use_negation:
             negations.extend(_next_negations(tokens, last))
+        # 앞뒤 부정을 합쳐 홀수 번이면 부호를 뒤집고, 짝수 번이면 사전의 부호를 유지한다.
         polarity = -1 if len(negations) % 2 else 1
+        # '정말 맛있지 않았어요'의 기여도는 +2 × (−1) × 1.5 = −3이다. 계산 근거도 함께 남긴다.
         contributions.append({
             "index": i, "token": " ".join(tokens[i:last + 1]), "term": entry.term,
             "base_score": entry.score, "negations": negations, "intensifiers": intensifiers,
@@ -225,6 +234,7 @@ def analyze(text: str, *, use_negation=True, use_intensity=True) -> dict:
         i = last + 1
 
     total = sum((item["score"] for item in contributions), 0.0)
+    # 근거가 없거나 긍정·부정이 상쇄되면 합계가 0이다. 이진 평가에서는 동점을 부정으로 정한다.
     return {
         "score": total, "label": _label(total),
         "binary_label": "positive" if total > 0 else "negative",
@@ -237,6 +247,7 @@ def analyze_aspects(text: str) -> dict:
     aspects = {}
     for clause in CLAUSE_BOUNDARY.split(text):
         result = analyze(clause)
+        # '배달은'을 만나면 토큰 위치와 대표 속성 '배송'을 짝지어 이후 감성어를 연결한다.
         anchors = []
         for i, word in enumerate(result["tokens"]):
             for aspect, synonyms in ASPECT_WORDS.items():

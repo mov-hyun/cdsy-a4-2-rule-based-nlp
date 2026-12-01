@@ -1,0 +1,36 @@
+name: 과제 검증
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 기본 실행 환경 설치
+        run: python -m pip install --no-index -r requirements.txt
+      - name: 단위 및 CLI 테스트
+        run: python -m unittest discover -s tests -v
+      - name: 평가 지표와 오류 목록 재현
+        run: |
+          out="$RUNNER_TEMP/evaluation"
+          python evaluate.py --output-dir "$out"
+          for file in metrics.json extraction_errors.jsonl sentiment_errors.jsonl; do
+            diff -u "results/$file" "$out/$file"
+          done

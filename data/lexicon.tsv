@@ -1,0 +1,298 @@
+term	score	aliases	domain
+좋다	2		general
+나쁘다	-2	나빠|나쁜|나쁠|나빴|나쁩	general
+기쁘다	2	기뻐|기쁜|기뻤|기쁠|기쁩	general
+슬프다	-2	슬퍼|슬픈|슬펐|슬플|슬픕	general
+행복하다	3		general
+불행하다	-3		general
+만족하다	2		general
+불만족하다	-2		general
+훌륭하다	3		general
+탁월하다	3		general
+우수하다	2		general
+뛰어나다	3	뛰어난|뛰어났|뛰어날|뛰어납	general
+멋지다	2	멋진|멋져|멋졌|멋질|멋집	general
+아름답다	2	아름다워|아름다운|아름다웠|아름다울	general
+예쁘다	2	예뻐|예쁜|예뻤|예쁠|예쁩	general
+귀엽다	2	귀여워|귀여운|귀여웠|귀여울	general
+편하다	2		general
+불편하다	-2		general
+편안하다	2		general
+안심하다	2		general
+불안하다	-2		general
+신나다	2	신난|신났|신날|신납	general
+즐겁다	2	즐거워|즐거운|즐거웠|즐거울	general
+유쾌하다	2		general
+불쾌하다	-2		general
+상쾌하다	2		general
+흐뭇하다	2		general
+뿌듯하다	2		general
+고맙다	2	고마워|고마운|고마웠|고마울	general
+감사하다	2		general
+반갑다	1	반가워|반가운|반가웠|반가울	general
+든든하다	2		general
+안정적	2		general
+불안정하다	-2		general
+완벽하다	3		general
+인상적	2		general
+매력적	2		general
+독창적	2		general
+창의적	2		general
+신선하다	2		general
+기발하다	2		general
+참신하다	2		general
+소중하다	2		general
+솔직하다	1		general
+충실하다	2		general
+깔끔하다	2		general
+정확하다	2		general
+명확하다	1		general
+분명하다	1		general
+간편하다	2		general
+간결하다	1		general
+편리하다	2		general
+효율적	2		general
+효과적	2		general
+유용하다	2		general
+유익하다	2		general
+도움	1		general
+추천하다	2		general
+강추	3		general
+최고	3		general
+최상	3		general
+최선	1		general
+성공	2		general
+장점	1		general
+다행	1		general
+감탄하다	2		general
+칭찬하다	2		general
+응원하다	1		general
+만족스럽다	2	만족스러워|만족스러운|만족스러웠	general
+사랑스럽다	2	사랑스러워|사랑스러운|사랑스러웠	general
+믿음직하다	2		general
+기대하다	1		general
+기대이상	2		general
+실망하다	-2		general
+실망스럽다	-2	실망스러워|실망스러운|실망스러웠	general
+아쉽다	-1	아쉬워|아쉬운|아쉬웠|아쉬울|아쉽습	general
+아깝다	-2	아까워|아까운|아까웠	general
+후회하다	-2		general
+짜증나다	-2	짜증난|짜증났|짜증날|짜증납	general
+짜증	-2		general
+화나다	-2	화난|화났|화날|화납	general
+분노하다	-3		general
+답답하다	-2		general
+황당하다	-2		general
+당황하다	-1		general
+불쌍하다	-1		general
+속상하다	-2		general
+괴롭다	-2	괴로워|괴로운|괴로웠|괴로울	general
+힘들다	-1	힘든|힘들어|힘들었|힘듭	general
+어렵다	-1	어려워|어려운|어려웠|어려울	general
+피곤하다	-1		general
+지치다	-1	지친|지쳐|지쳤|지칠	general
+싫다	-2		general
+미흡하다	-2		general
+부족하다	-1		general
+불만	-2		general
+최악	-3		general
+실패	-2		general
+단점	-1		general
+문제	-1		general
+오류	-2		general
+오해	-1		general
+엉망	-3		general
+쓰레기	-3		general
+엉성하다	-2		general
+허술하다	-2		general
+애매하다	-1		general
+모호하다	-1		general
+복잡하다	-1		general
+번거롭다	-2	번거로워|번거로운|번거로웠	general
+불합리하다	-2		general
+부당하다	-2		general
+위험하다	-2		general
+심각하다	-1		general
+무책임하다	-2		general
+무성의하다	-2		general
+불성실하다	-2		general
+어색하다	-1		general
+이상하다	-1		general
+실망감	-2		general
+낭비	-2		general
+비효율적	-2		general
+비추천	-2		general
+비추	-2		general
+별로	-1		general
+그저그렇다	-1	그저그래|그저그런|그저그랬	general
+괜찮다	1	괜찮	general
+흠잡다	-1		general
+재미있다	2	재밌	film
+재미없다	-2	재미없	film
+웃기다	2	웃겨|웃긴|웃겼|웃길|웃깁	film
+감동하다	3		film
+몰입하다	2		film
+몰입감	2		film
+몰입되다	2	몰입돼|몰입된|몰입됐	film
+명작	3		film
+걸작	3		film
+수작	2		film
+역작	3		film
+인생작	3		film
+명연기	3		film
+열연	2		film
+명장면	2		film
+명대사	2		film
+명곡	2		film
+여운	2		film
+긴장감	1		film
+박진감	2		film
+생동감	2		film
+현장감	1		film
+흡인력	2		film
+개연성부족	-2		film
+개연성없다	-2		film
+명연출	3		film
+소름돋다	2		film
+감명깊다	2		film
+애틋하다	1		film
+감미롭다	1	감미로워|감미로운|감미로웠	film
+웅장하다	2		film
+섬세하다	2		film
+뭉클하다	2		film
+통쾌하다	2		film
+흥미롭다	2	흥미로워|흥미로운|흥미로웠	film
+흥미진진하다	2		film
+탄탄하다	2		film
+생생하다	2		film
+실감나다	2	실감난|실감났	film
+지루하다	-2		film
+따분하다	-2		film
+진부하다	-2		film
+식상하다	-2		film
+유치하다	-2		film
+뻔하다	-1		film
+산만하다	-2		film
+난해하다	-1		film
+조잡하다	-2		film
+망작	-3		film
+졸작	-3		film
+괴작	-2		film
+발연기	-3		film
+억지감동	-2		film
+억지스럽다	-2	억지스러워|억지스러운|억지스러웠	film
+신파	-1		film
+용두사미	-2		film
+개연성붕괴	-3		film
+노잼	-2		film
+꿀잼	3		film
+존잼	3		film
+핵노잼	-3		film
+혹평	-2		film
+호평	2		film
+극찬	3		film
+허무하다	-2		film
+어설프다	-2	어설퍼|어설픈|어설펐	film
+늘어지다	-2	늘어진|늘어져|늘어졌	film
+어이없다	-2		film
+어처구니없다	-2		film
+과장되다	-1	과장된|과장돼|과장됐	film
+맛있다	2		food
+맛없다	-2		food
+맛나다	2	맛난|맛났	food
+담백하다	2		food
+고소하다	2		food
+풍미	1		food
+감칠맛	2		food
+바삭하다	2		food
+촉촉하다	2		food
+쫄깃하다	2		food
+푸짐하다	2		food
+넉넉하다	1		food
+싱싱하다	2		food
+상하다	-3		food
+눅눅하다	-2		food
+질기다	-2	질겨|질긴|질겼	food
+퍽퍽하다	-2		food
+비리다	-2	비려|비린|비렸	food
+밍밍하다	-1		food
+짜다	-1	짜요|짜서|짠|짰|짭	food
+싱겁다	-1	싱거워|싱거운|싱거웠	food
+누린내	-3		food
+잡내	-2		food
+위생적	2		food
+비위생적	-3		food
+신선도저하	-2		food
+빠르다	2	빨라|빠른|빨랐|빠를|빠릅	delivery
+느리다	-2	느려|느린|느렸|느릴|느립	delivery
+신속하다	2		delivery
+지연	-2		delivery
+연착	-2		delivery
+오배송	-3		delivery
+미배송	-3		delivery
+누락	-2		delivery
+파손	-3		delivery
+분실	-3		delivery
+재배송	-1		delivery
+꼼꼼하다	2		delivery
+안전하다	2		delivery
+부실하다	-2		delivery
+정시도착	2		delivery
+당일배송	1		delivery
+친절하다	2		service
+불친절하다	-2		service
+정중하다	2		service
+공손하다	2		service
+무례하다	-2		service
+상냥하다	2		service
+세심하다	2		service
+무시하다	-2		service
+냉담하다	-2		service
+신뢰하다	2		service
+해결하다	2		service
+미해결	-2		service
+무응답	-2		service
+기다리다	-1	기다려|기다린|기다렸	service
+먹통	-3		service
+오안내	-2		service
+오류투성이	-3		service
+도움되다	2	도움돼|도움된|도움됐	service
+저렴하다	2		shopping
+합리적	2		shopping
+가성비	1		shopping
+비싸다	-2	비싼|비쌌|비쌀|비쌉	shopping
+비싸지다	-2	비싸져|비싸진|비싸졌	shopping
+싸다	1	싼|쌌|쌀|쌉	shopping
+바가지	-2		shopping
+할인	1		shopping
+과금	-1		shopping
+과다청구	-3		shopping
+불량	-3		shopping
+결함	-2		shopping
+견고하다	2		shopping
+튼튼하다	2		shopping
+편안함	2		shopping
+허접하다	-2		shopping
+조악하다	-2		shopping
+품절	-1		shopping
+재구매	2		shopping
+환불거부	-3		shopping
+멋있다	2		general
+멋없다	-1		general
+문제없다	1		general
+쓸모없다	-2		general
+부럽다	1	부러워|부러운|부러웠	general
+즐기다	2	즐겨|즐긴|즐겼	general
+최애	3		film
+잘만들다	2	잘만든|잘만듭	film
+잘보다	1	잘봤|잘봐|잘본	film
+볼만하다	1		film
+감동적	3		film
+감격하다	3		film
+인상깊다	2		film
+대박	3		film
+압권	2		film
+실감있다	2		film
+개꿀잼	3		film
+실망작	-2		film
+공감하다	1		film

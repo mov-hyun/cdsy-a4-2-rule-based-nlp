@@ -1,0 +1,409 @@
+{
+  "extraction": {
+    "sentences": 78,
+    "error_sentences": 8,
+    "per_kind": {
+      "email": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 2,
+        "positive_sentences": 17,
+        "precision": 0.9444444444444444,
+        "recall": 0.8947368421052632
+      },
+      "phone": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 2,
+        "positive_sentences": 16,
+        "precision": 1.0,
+        "recall": 0.8823529411764706
+      },
+      "date": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 3,
+        "positive_sentences": 18,
+        "precision": 1.0,
+        "recall": 0.8421052631578947
+      },
+      "money": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "positive_sentences": 18,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "url": {
+        "tp": 18,
+        "fp": 1,
+        "fn": 1,
+        "positive_sentences": 17,
+        "precision": 0.9473684210526315,
+        "recall": 0.9473684210526315
+      }
+    }
+  },
+  "sentiment": {
+    "settings": {
+      "dictionary": {
+        "n": 400,
+        "accuracy": 0.3175,
+        "macro_f1": 0.44771888953601247,
+        "classes": {
+          "negative": {
+            "precision": 0.8363636363636363,
+            "recall": 0.23,
+            "f1": 0.3607843137254902,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7864077669902912,
+            "recall": 0.405,
+            "f1": 0.5346534653465347,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 46,
+            "positive": 22,
+            "neutral": 132
+          },
+          "positive": {
+            "negative": 9,
+            "positive": 81,
+            "neutral": 110
+          }
+        }
+      },
+      "negation": {
+        "n": 400,
+        "accuracy": 0.315,
+        "macro_f1": 0.44458816225165565,
+        "classes": {
+          "negative": {
+            "precision": 0.8214285714285714,
+            "recall": 0.23,
+            "f1": 0.359375,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7843137254901961,
+            "recall": 0.4,
+            "f1": 0.5298013245033113,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 46,
+            "positive": 22,
+            "neutral": 132
+          },
+          "positive": {
+            "negative": 10,
+            "positive": 80,
+            "neutral": 110
+          }
+        }
+      },
+      "intensity": {
+        "n": 400,
+        "accuracy": 0.32,
+        "macro_f1": 0.44942434210526316,
+        "classes": {
+          "negative": {
+            "precision": 0.8214285714285714,
+            "recall": 0.23,
+            "f1": 0.359375,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7884615384615384,
+            "recall": 0.41,
+            "f1": 0.5394736842105263,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 46,
+            "positive": 22,
+            "neutral": 132
+          },
+          "positive": {
+            "negative": 10,
+            "positive": 82,
+            "neutral": 108
+          }
+        }
+      },
+      "full": {
+        "n": 400,
+        "accuracy": 0.3175,
+        "macro_f1": 0.44701423267326734,
+        "classes": {
+          "negative": {
+            "precision": 0.8214285714285714,
+            "recall": 0.23,
+            "f1": 0.359375,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7864077669902912,
+            "recall": 0.405,
+            "f1": 0.5346534653465347,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 46,
+            "positive": 22,
+            "neutral": 132
+          },
+          "positive": {
+            "negative": 10,
+            "positive": 81,
+            "neutral": 109
+          }
+        }
+      }
+    },
+    "binary_settings": {
+      "dictionary": {
+        "n": 400,
+        "accuracy": 0.6475,
+        "macro_f1": 0.6254756260334283,
+        "classes": {
+          "negative": {
+            "precision": 0.5993265993265994,
+            "recall": 0.89,
+            "f1": 0.716297786720322,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7864077669902912,
+            "recall": 0.405,
+            "f1": 0.5346534653465347,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 178,
+            "positive": 22,
+            "neutral": 0
+          },
+          "positive": {
+            "negative": 119,
+            "positive": 81,
+            "neutral": 0
+          }
+        }
+      },
+      "negation": {
+        "n": 400,
+        "accuracy": 0.645,
+        "macro_f1": 0.6223303811271577,
+        "classes": {
+          "negative": {
+            "precision": 0.5973154362416108,
+            "recall": 0.89,
+            "f1": 0.714859437751004,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7843137254901961,
+            "recall": 0.4,
+            "f1": 0.5298013245033113,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 178,
+            "positive": 22,
+            "neutral": 0
+          },
+          "positive": {
+            "negative": 120,
+            "positive": 80,
+            "neutral": 0
+          }
+        }
+      },
+      "intensity": {
+        "n": 400,
+        "accuracy": 0.65,
+        "macro_f1": 0.6286078098471987,
+        "classes": {
+          "negative": {
+            "precision": 0.6013513513513513,
+            "recall": 0.89,
+            "f1": 0.717741935483871,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7884615384615384,
+            "recall": 0.41,
+            "f1": 0.5394736842105263,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 178,
+            "positive": 22,
+            "neutral": 0
+          },
+          "positive": {
+            "negative": 118,
+            "positive": 82,
+            "neutral": 0
+          }
+        }
+      },
+      "full": {
+        "n": 400,
+        "accuracy": 0.6475,
+        "macro_f1": 0.6254756260334283,
+        "classes": {
+          "negative": {
+            "precision": 0.5993265993265994,
+            "recall": 0.89,
+            "f1": 0.716297786720322,
+            "support": 200
+          },
+          "positive": {
+            "precision": 0.7864077669902912,
+            "recall": 0.405,
+            "f1": 0.5346534653465347,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "negative": {
+            "negative": 178,
+            "positive": 22,
+            "neutral": 0
+          },
+          "positive": {
+            "negative": 119,
+            "positive": 81,
+            "neutral": 0
+          }
+        }
+      }
+    },
+    "coverage": {
+      "decided": 159,
+      "correct_when_decided": 127,
+      "no_match": 237,
+      "cancelled": 4
+    },
+    "rule_changes": {
+      "improved": 2,
+      "worsened": 2,
+      "changed_between_errors": 1,
+      "score_changed": 33
+    }
+  },
+  "tfidf": {
+    "10": {
+      "n": 400,
+      "accuracy": 0.49,
+      "macro_f1": 0.4878361075544174,
+      "classes": {
+        "negative": {
+          "precision": 0.4885057471264368,
+          "recall": 0.425,
+          "f1": 0.45454545454545453,
+          "support": 200
+        },
+        "positive": {
+          "precision": 0.4911504424778761,
+          "recall": 0.555,
+          "f1": 0.5211267605633803,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 85,
+          "positive": 115,
+          "neutral": 0
+        },
+        "positive": {
+          "negative": 89,
+          "positive": 111,
+          "neutral": 0
+        }
+      }
+    },
+    "100": {
+      "n": 400,
+      "accuracy": 0.65,
+      "macro_f1": 0.6492898118690348,
+      "classes": {
+        "negative": {
+          "precision": 0.6648351648351648,
+          "recall": 0.605,
+          "f1": 0.6335078534031413,
+          "support": 200
+        },
+        "positive": {
+          "precision": 0.6376146788990825,
+          "recall": 0.695,
+          "f1": 0.6650717703349283,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 121,
+          "positive": 79,
+          "neutral": 0
+        },
+        "positive": {
+          "negative": 61,
+          "positive": 139,
+          "neutral": 0
+        }
+      }
+    },
+    "1000": {
+      "n": 400,
+      "accuracy": 0.7775,
+      "macro_f1": 0.7772647358772704,
+      "classes": {
+        "negative": {
+          "precision": 0.7967914438502673,
+          "recall": 0.745,
+          "f1": 0.7700258397932817,
+          "support": 200
+        },
+        "positive": {
+          "precision": 0.7605633802816901,
+          "recall": 0.81,
+          "f1": 0.784503631961259,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 149,
+          "positive": 51,
+          "neutral": 0
+        },
+        "positive": {
+          "negative": 38,
+          "positive": 162,
+          "neutral": 0
+        }
+      }
+    }
+  }
+}
